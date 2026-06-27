@@ -1,70 +1,58 @@
-# Getting Started with Create React App
+# SupMed — Community Medical Support Network
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> Connecting trained volunteers with people in need, before help may arrives.
 
-## Available Scripts
+## Vision
 
-In the project directory, you can run:
+SupMed is an open-source platform designed to bridge the gap between 
+people in medical need and trained volunteers nearby — whether they are 
+first-aid certified, firefighters, nurses, or doctors.
 
-### `npm start`
+The idea was born in june 2026 during france's most severe heatwaves (yet), where vulnerable people (elderly, isolated, disabled) couldn't reach easily for help and health system was overflowing. SupMed aims to build a local and human network of support that complements emergency and healthcare services.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## How it works
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Users create a profile and declare their medical training & certifications if they have any
+- Their profile appears on a map with a color-coded availability status
+- Anyone in need (or even emergency services) can locate and contact a 
+nearby trained volunteer
 
-### `npm test`
+## Availability levels
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Color | Meaning |
+|-------|---------|
+| 🟢 Green | Available — you can come directly |
+| 🟡 Yellow | Available — contact me first |
+| 🔴 Red | Available for emergencies only |
+| ⚫ Black | Unavailable |
 
-### `npm run build`
+## Target use cases
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Elderly or isolated people during heatwaves or health crises
+- First response before ambulance arrival
+- Family members checking on a loved one remotely
+- Mental health peer support *(planned for future versions)*
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Tech Stack *(planned)*
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **Frontend:** React + Leaflet.js
+- **Backend:** Supabase
+- **Language:** JavaScript
 
-### `npm run eject`
+## Project Status
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Early stage — V1 in development. Contributions welcome!
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Contributing
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+This project is open to contributions of all kinds:
+- Code
+- Design
+- Translations
+- Ideas & feedback
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Feel free to open an issue or submit a pull request!
 
-## Learn More
+## 📄 License
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+GNU General Public License v3.0 — see [LICENSE](LICENSE) for details.
