@@ -3,6 +3,7 @@ import { supabase } from './supabaseClient';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
+import Auth from './Auth';
 import Signup from './Signup';
 
 const colorMap = {
@@ -44,9 +45,12 @@ function App() {
   const [userPosition, setUserPosition] = useState(null);
   const [sortedUsers, setSortedUsers] = useState([]);
   const [users, setUsers] = useState([]);
+  const [session, setSession] = useState(null);
 
  useEffect(() => {
   const init = async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+setSession(session);
     const { data } = await supabase.from('profiles').select('*');
     const formatted = data.map(u => ({
       ...u,
@@ -80,9 +84,11 @@ function App() {
   init();
 }, []);
 
-  return (
+ return (
   <div>
-    <Signup />
+    {!session ? (
+      <Auth onLogin={() => supabase.auth.getSession().then(({ data: { session } }) => setSession(session))} />
+    ) : (
     <div style={{ display: "flex", height: "100vh" }}>
       {/* Barre latérale */}
       <div style={{
@@ -114,6 +120,7 @@ function App() {
           </div>
         ))}
       </div>
+      <Signup />
 
       {/* Carte */}
       <div style={{ flex: 1 }}>
@@ -144,6 +151,7 @@ function App() {
       </div>
 
     </div>
+    )}
     </div>
   );
 }
