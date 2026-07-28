@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import Auth from './Auth';
 import Signup from './Signup';
+import Messages from './Messages';
 
 const colorMap = {
   green: "#22c55e",
@@ -46,10 +47,22 @@ function App() {
   const [sortedUsers, setSortedUsers] = useState([]);
   const [users, setUsers] = useState([]);
   const [session, setSession] = useState(null);
+  const [selectedUser, setSelectedUser] = useState(null);
+const [currentUserId, setCurrentUserId] = useState(null);
+const [conversations, setConversations] = useState([]);
 
  useEffect(() => {
   const init = async () => {
     const { data: { session } } = await supabase.auth.getSession();
+    if (session) setCurrentUserId(session.user.id);
+    if (session) {
+  const { data: convData } = await supabase
+    .from('messages')
+    .select('*')
+    .eq('receiver_id', session.user.id)
+    .order('created_at', { ascending: false });
+  setConversations(convData || []);
+}
 setSession(session);
     const { data } = await supabase.from('profiles').select('*');
     const formatted = data.map(u => ({
@@ -99,26 +112,54 @@ setSession(session);
         boxShadow: "2px 0 8px rgba(0,0,0,0.1)"
       }}>
         <h2 style={{ marginTop: 0 }}>🚑 SupMed</h2>
+    {conversations.length > 0 && (
+  <div
+    onClick={async () => {
+      const senderId = conversations[0].sender_id;
+      const sender = sortedUsers.find(u => u.user_id === senderId);
+      if (sender) setSelectedUser(sender);
+    }}
+    style={{
+      background: "#22c55e",
+      color: "white",
+      borderRadius: "8px",
+      padding: "10px 12px",
+      marginBottom: "16px",
+      cursor: "pointer",
+      fontSize: "13px"
+    }}
+  >
+    💬 {conversations.length} message{conversations.length > 1 ? 's' : ''} reçu{conversations.length > 1 ? 's' : ''}
+  </div>
+)}
         <p style={{ color: "gray", fontSize: "13px" }}>Profils triés par distance</p>
-        {sortedUsers.map(user => (
-          <div key={user.id} style={{
-            background: "white",
-            borderRadius: "8px",
-            padding: "12px",
-            marginBottom: "10px",
-            borderLeft: `4px solid ${colorMap[user.availability]}`,
-            boxShadow: "0 1px 4px rgba(0,0,0,0.08)"
-          }}>
-            <strong>{user.full_name}</strong>
-            <p style={{ margin: "4px 0", fontSize: "13px", color: "#555" }}>{user.role}</p>
-            <p style={{ margin: "4px 0", fontSize: "12px" }}>{user.label}</p>
-            {user.distance && (
-              <p style={{ margin: "4px 0", fontSize: "12px", color: "gray" }}>
-                📍 {Math.round(user.distance)} km
-              </p>
-            )}
-          </div>
-        ))}
+   {sortedUsers.map(user => (
+  <div key={user.id} style={{
+    background: "white",
+    borderRadius: "8px",
+    padding: "12px",
+    marginBottom: "10px",
+    borderLeft: `4px solid ${colorMap[user.availability]}`,
+    boxShadow: "0 1px 4px rgba(0,0,0,0.08)"
+  }}>
+    <strong>{user.full_name}</strong>
+    <p style={{ margin: "4px 0", fontSize: "13px", color: "#555" }}>{user.role}</p>
+    <p style={{ margin: "4px 0", fontSize: "12px" }}>{user.label}</p>
+    {user.distance && (
+      <p style={{ margin: "4px 0", fontSize: "12px", color: "gray" }}>
+        📍 {Math.round(user.distance)} km
+      </p>
+    )}
+    {currentUserId && user.user_id !== currentUserId && user.availability !== 'black' && (
+      <button
+        onClick={() => setSelectedUser(user)}
+        style={{ marginTop: "8px", padding: "6px 12px", background: "#22c55e", color: "white", border: "none", borderRadius: "6px", cursor: "pointer", fontSize: "12px" }}
+      >
+        💬 Contacter
+      </button>
+    )}
+  </div>
+))}
       </div>
       <Signup />
 
@@ -152,6 +193,34 @@ setSession(session);
 
     </div>
     )}
+    {selectedUser && (
+  <div style={{
+    position: "fixed",
+    bottom: "20px",
+    right: "20px",
+    width: "350px",
+    height: "400px",
+    background: "white",
+    borderRadius: "12px",
+    boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
+    padding: "16px",
+    display: "flex",
+    flexDirection: "column",
+    zIndex: 1000
+  }}>
+    <button
+      onClick={() => setSelectedUser(null)}
+      style={{ alignSelf: "flex-end", background: "none", border: "none", fontSize: "18px", cursor: "pointer" }}
+    >
+      ✕
+    </button>
+    <Messages
+      currentUserId={currentUserId}
+      receiverId={selectedUser.user_id}
+      receiverName={selectedUser.full_name}
+    />
+  </div>
+)}
     </div>
   );
 }
